@@ -160,7 +160,7 @@
         }
 
         .btn {
-            padding: 12px 30px;
+            padding: 12px 24px;
             border: none;
             border-radius: 14px;
             font-family: 'Fredoka One', cursive;
@@ -174,13 +174,18 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
+            box-sizing: border-box;
+            max-width: 100%;
         }
 
         .btn-sim {
             background: linear-gradient(135deg, #4CAF50, #45a049);
             color: white;
-            min-width: 90px;
-            min-height: 48px;
+            width: 125px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-sim:hover {
@@ -197,8 +202,15 @@
             color: white;
             z-index: 100;
             transition: left 0.15s ease-out, top 0.15s ease-out;
-            min-width: 90px;
-            min-height: 48px;
+            width: 125px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            padding: 0 8px;
+            text-align: center;
+            line-height: 1.2;
         }
 
         /* Formulário de Data e Horário */
@@ -451,7 +463,8 @@
             .emoji-container { width: 100px; height: 100px; }
             .question-card { padding: 20px 16px 16px; border-radius: 18px; }
             .question-text { font-size: 1.1rem; margin-bottom: 14px; }
-            .btn { padding: 10px 24px; font-size: 0.95rem; }
+            .btn { padding: 10px 18px; font-size: 0.9rem; }
+            .btn-sim, .btn-nao { width: 115px; height: 44px; font-size: 0.85rem; }
             .food-grid { gap: 8px; }
             .food-card { padding: 10px 4px; min-height: 60px; border-radius: 14px; }
             .food-icon { font-size: 1.5rem; }
@@ -459,7 +472,8 @@
             .form-input { padding: 12px 16px; font-size: 0.95rem; }
             .form-label { font-size: 0.85rem; }
             .tease-msg { font-size: 0.85rem; }
-            .attempt-counter { font-size: 0.75rem; bottom: 10px; }
+            .attempt-counter { font-size: 0.75rem; bottom: 30px; }
+            .footer-credits { font-size: 0.75rem; bottom: 8px; }
         }
 
         @media (max-height: 700px) {
@@ -690,23 +704,29 @@
 
         function getRandomPosition() {
             // MOVER btnNao para o document.body!
-            // Motivo: o .question-card tem backdrop-filter, o que faz position:fixed dos filhos ficar relativo ao card e não à tela.
             if (btnNao.parentElement !== document.body) {
                 document.body.appendChild(btnNao);
             }
 
-            const screenW = window.innerWidth || document.documentElement.clientWidth;
-            const screenH = window.innerHeight || document.documentElement.clientHeight;
+            let screenW = window.innerWidth || document.documentElement.clientWidth;
+            let screenH = window.innerHeight || document.documentElement.clientHeight;
+
+            if (window.visualViewport) {
+                screenW = window.visualViewport.width;
+                screenH = window.visualViewport.height;
+            }
+
             const margin = 16;
 
-            const btnW = btnNao.offsetWidth || 110;
+            const btnW = btnNao.offsetWidth || 115;
             const btnH = btnNao.offsetHeight || 44;
 
+            // Buffer seguro de 55px na parte inferior para evitar a barra do navegador mobile
             const maxX = Math.max(margin, screenW - btnW - margin);
-            const maxY = Math.max(margin, screenH - btnH - margin);
+            const maxY = Math.max(margin, screenH - btnH - margin - 55);
 
-            const x = Math.floor(margin + Math.random() * (maxX - margin));
-            const y = Math.floor(margin + Math.random() * (maxY - margin));
+            const x = Math.floor(margin + Math.random() * Math.max(1, maxX - margin));
+            const y = Math.floor(margin + Math.random() * Math.max(1, maxY - margin));
 
             return { x, y };
         }
@@ -734,16 +754,16 @@
             btnNao.style.top = pos.y + "px";
             btnNao.style.margin = "0";
             btnNao.style.zIndex = "99999";
-            btnNao.style.display = "block";
+            btnNao.style.display = "inline-flex";
 
             // Mudar emoji triste
             emojiFace.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
             emojiFace.style.transform = "scale(1.15)";
             setTimeout(() => { emojiFace.style.transform = "scale(1)"; }, 200);
 
-            // Aumentar o botão SIM a cada tentativa
-            const maxScale = window.innerWidth < 500 ? 1.4 : 1.7;
-            const scale = Math.min(1 + attempts * 0.06, maxScale);
+            // Aumentar o botão SIM suavemente (sem estourar no mobile)
+            const maxScale = window.innerWidth < 500 ? 1.22 : 1.45;
+            const scale = Math.min(1 + attempts * 0.035, maxScale);
             btnSim.style.transform = `scale(${scale})`;
 
             // Atualizar contador
