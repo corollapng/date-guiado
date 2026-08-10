@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>💕 Um Convite Especial 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff4500, #ff6b35, #ff8c42);
+            overflow: hidden;
+            font-family: 'Nunito', sans-serif;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Corações flutuantes de fundo */
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.6;
+            animation: floatHeart linear infinite;
+            filter: drop-shadow(0 0 4px rgba(0,0,0,0.3));
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Emoji grande */
+        .emoji-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .emoji-face {
+            font-size: 100px;
+            line-height: 1;
+            filter: drop-shadow(0 6px 15px rgba(0,0,0,0.25));
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Corações em volta do emoji */
+        .emoji-hearts {
+            position: absolute;
+            inset: -20px;
+            pointer-events: none;
+        }
+
+        .emoji-heart {
+            position: absolute;
+            font-size: 1.2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .emoji-heart:nth-child(1) { top: -5px; left: -10px; animation-delay: 0s; }
+        .emoji-heart:nth-child(2) { top: -5px; right: -10px; animation-delay: 0.3s; }
+        .emoji-heart:nth-child(3) { bottom: 20px; left: -15px; animation-delay: 0.6s; }
+        .emoji-heart:nth-child(4) { bottom: 20px; right: -15px; animation-delay: 0.9s; }
+        .emoji-heart:nth-child(5) { top: 40%; left: -20px; animation-delay: 0.4s; }
+        .emoji-heart:nth-child(6) { top: 40%; right: -20px; animation-delay: 0.7s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Card da pergunta */
+        .question-card {
+            background: rgba(60, 20, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 24px 20px 20px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,255,255,0.05),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .question-text {
+            color: #ffffff;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+            line-height: 1.35;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 18px;
+        }
+
+        /* Botões */
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            position: relative;
+            min-height: 52px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .btn-sim {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            min-width: 90px;
+            min-height: 48px;
+        }
+
+        .btn-sim:hover {
+            background: linear-gradient(135deg, #56d45b, #4CAF50);
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-sim:active {
+            transform: scale(0.95);
+        }
+
+        .btn-nao {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            z-index: 100;
+            transition: left 0.15s ease-out, top 0.15s ease-out;
+            min-width: 90px;
+            min-height: 48px;
+        }
+
+        /* Formulário de Data e Horário */
+        .date-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .form-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-left: 12px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 22px;
+            background: rgba(20, 5, 2, 0.65);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            color: #ffffff;
+            font-family: 'Fredoka One', cursive, 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+            background: rgba(30, 10, 5, 0.85);
+        }
+
+        .form-input::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* Grade de Seleção de Comida */
+        .food-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .food-card {
+            background: rgba(30, 8, 4, 0.7);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 12px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 70px;
+        }
+
+        .food-card:active {
+            transform: scale(0.95);
+        }
+
+        .food-card.selected {
+            border-color: #ff6b35;
+            background: linear-gradient(135deg, rgba(80, 25, 10, 0.9), rgba(120, 35, 15, 0.9));
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+            transform: scale(1.02);
+        }
+
+        .food-icon {
+            font-size: 1.8rem;
+            margin-bottom: 4px;
+        }
+
+        .food-name {
+            color: #ffffff;
+            font-family: 'Fredoka One', cursive, sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* Tela de sucesso */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ff6b9d, #ff4081, #e91e63);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .success-emoji {
+            font-size: 120px;
+            animation: celebrateBounce 0.8s ease-in-out infinite;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+        }
+
+        @keyframes celebrateBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(-5deg); }
+            75% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .success-text {
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            text-align: center;
+            margin-top: 24px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .success-subtext {
+            color: rgba(255,255,255,0.9);
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-top: 12px;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Confetes */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall linear forwards;
+            z-index: 1001;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contador de tentativas */
+        .attempt-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        /* Mensagens flutuantes de tease */
+        .tease-msg {
+            position: fixed;
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 200;
+            animation: teaseFloat 1.5s ease-out forwards;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        @keyframes teaseFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-60px) scale(1.2);
+            }
+        }
+
+        /* Responsividade Mobile */
+        @media (max-width: 480px) {
+            .container { gap: 12px; padding: 12px; }
+            .emoji-face { font-size: 80px; }
+            .emoji-container { width: 100px; height: 100px; }
+            .question-card { padding: 20px 16px 16px; border-radius: 18px; }
+            .question-text { font-size: 1.1rem; margin-bottom: 14px; }
+            .btn { padding: 10px 24px; font-size: 0.95rem; }
+            .food-grid { gap: 8px; }
+            .food-card { padding: 10px 4px; min-height: 60px; border-radius: 14px; }
+            .food-icon { font-size: 1.5rem; }
+            .food-name { font-size: 0.7rem; }
+            .form-input { padding: 12px 16px; font-size: 0.95rem; }
+            .form-label { font-size: 0.85rem; }
+            .tease-msg { font-size: 0.85rem; }
+            .attempt-counter { font-size: 0.75rem; bottom: 10px; }
+        }
+
+        @media (max-height: 700px) {
+            .container { gap: 8px; padding: 8px; }
+            .emoji-container { width: 80px; height: 80px; }
+            .emoji-face { font-size: 65px; }
+            .question-card { padding: 16px 14px 14px; }
+            .question-text { font-size: 1rem; margin-bottom: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corações flutuantes de fundo -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <div class="emoji-container">
+            <div class="emoji-face" id="emojiFace">🥺</div>
+            <div class="emoji-hearts">
+                <span class="emoji-heart">💕</span>
+                <span class="emoji-heart">💕</span>
+                <span class="emoji-heart">💗</span>
+                <span class="emoji-heart">💗</span>
+                <span class="emoji-heart">❤️</span>
+                <span class="emoji-heart">❤️</span>
+            </div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+            <h1 class="question-text" id="questionText">VOCÊ ACEITARIA IR À<br>UM DATE COMIGO?</h1>
+            <div class="card-subtext" id="cardSubtext" style="display: none; color: rgba(255,255,255,0.85); font-size: 0.95rem; font-weight: 700; margin-bottom: 20px;">
+                Eu estava esperando você dizer não<br>kkkk
+            </div>
+            
+            <!-- Botões iniciais SIM / NÃO -->
+            <div class="buttons" id="buttonsContainer">
+                <button class="btn btn-sim" id="btnSim" onclick="aceitou()">SIM</button>
+                <button class="btn btn-nao" id="btnNao">NÃO</button>
+            </div>
+
+            <!-- Botão PRÓXIMO 💘 (Tela 2) -->
+            <button class="btn btn-proximo" id="btnProximo" onclick="irParaComida()" style="display: none; width: 100%; background: linear-gradient(135deg, #ff5722, #f44336); color: white;">
+                PRÓXIMO 💘
+            </button>
+
+            <!-- Grade de Seleção de Comida (Tela 3) -->
+            <div class="food-container" id="foodContainer" style="display: none;">
+                <div class="food-grid">
+                    <div class="food-card" onclick="selecionarComida(this, 'Hambúrguer 🍔')">
+                        <div class="food-icon">🍔</div>
+                        <div class="food-name">Hambúrguer</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarComida(this, 'Sushi 🍣')">
+                        <div class="food-icon">🍣</div>
+                        <div class="food-name">Sushi</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarComida(this, 'Massas 🍝')">
+                        <div class="food-icon">🍝</div>
+                        <div class="food-name">Massas</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarComida(this, 'Tacos 🌮')">
+                        <div class="food-icon">🌮</div>
+                        <div class="food-name">Tacos</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarComida(this, 'Pizza 🍕')">
+                        <div class="food-icon">🍕</div>
+                        <div class="food-name">Pizza</div>
+                    </div>
+                </div>
+                <button class="btn" id="btnConfirmarComida" onclick="irParaVibe()" style="width: 100%; margin-top: 10px; background: rgba(80,30,20,0.6); color: rgba(255,255,255,0.7); cursor: not-allowed;" disabled>
+                    ESCOLHE PRIMEIRO 👇
+                </button>
+            </div>
+
+            <!-- Grade de Seleção de Vibe/Atividade (Tela 4) -->
+            <div class="food-container" id="vibeContainer" style="display: none;">
+                <div class="food-grid">
+                    <div class="food-card" onclick="selecionarVibe(this, 'Golfe ⛳')">
+                        <div class="food-icon">⛳</div>
+                        <div class="food-name">Golfe</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarVibe(this, 'Caminhada 🚶‍♂️')">
+                        <div class="food-icon">🚶‍♂️</div>
+                        <div class="food-name">Caminhada</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarVibe(this, 'Cinema 🎬')">
+                        <div class="food-icon">🎬</div>
+                        <div class="food-name">Cinema</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarVibe(this, 'Dança 💃')">
+                        <div class="food-icon">💃</div>
+                        <div class="food-name">Dança</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarVibe(this, 'Parque 🎢')">
+                        <div class="food-icon">🎢</div>
+                        <div class="food-name">Parque</div>
+                    </div>
+                    <div class="food-card" onclick="selecionarVibe(this, 'Praia 🏖️')">
+                        <div class="food-icon">🏖️</div>
+                        <div class="food-name">Praia</div>
+                    </div>
+                </div>
+                <button class="btn" id="btnConfirmarVibe" onclick="irParaAgendamento()" style="width: 100%; margin-top: 10px; background: rgba(80,30,20,0.6); color: rgba(255,255,255,0.7); cursor: not-allowed;" disabled>
+                    ESCOLHE PRIMEIRO 👇
+                </button>
+            </div>
+
+            <!-- Formulário de escolha de Data e Horário (Tela 5) -->
+            <div class="date-form" id="dateForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="dateInput">Escolhe a data</label>
+                    <input type="date" class="form-input" id="dateInput">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="timeInput">Escolhe o horário</label>
+                    <input type="time" class="form-input" id="timeInput" value="18:00">
+                </div>
+                <button class="btn" id="btnConfirmarData" onclick="confirmarData()" style="width: 100%; margin-top: 10px; background: linear-gradient(135deg, #ff5722, #f44336); color: white;">
+                    SELECIONAR A DATA 💘
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de sucesso final -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-emoji">🥰</div>
+        <div class="success-text" id="successTitle">ENTÃO É UM ENCONTRO! 💕</div>
+        <div class="success-subtext" id="successSubtext">Te espero hein! Prepara o coração 😘✨</div>
+    </div>
+
+    <!-- Contador -->
+    <div class="attempt-counter" id="attemptCounter"></div>
+
+    <script>
+        // Setar data de amanhã como padrão
+             // Variáveis de estado do convite
+        let comidaEscolhida = "";
+        let vibeEscolhida = "";
+
+        // =====================================================
+        // CONFIGURAÇÕES
+        // =====================================================
+        const teaseMessages = [
+            "Haha, não vai conseguir! 😜",
+            "Tenta de novo! 😏",
+            "Que isso, clica no SIM! 💕",
+            "Eu sabia! 😂",
+            "O NÃO não é opção! 🚫",
+            "Desiste e clica SIM! 🥺",
+            "Tá difícil né? 😄",
+            "Só aceita logo! 💗",
+            "Para de fugir do amor! 😘",
+            "Você não tem escolha! 😈",
+            "Vai cansar antes de mim! 💪",
+            "Esse botão tem vida própria! 👻",
+        ];
+
+        // Frases que trocam no título do card ao tentar dizer NÃO
+        const questionPhrases = [
+            "TEM CERTEZA? 🥺",
+            "POR FAVOR NÃO... 😭",
+            "ME DÁ UMA CHANCE! 🙏",
+            "PENSA COM CARINHO... 💖",
+            "NEM 1% DE CHANCE? 💔",
+            "PROMETO SER LEGAL! 😇",
+            "NÃO FAZ ISSO COMIGO! 😿",
+            "OLHA ESSE ROSTINHO... 🥺",
+            "CERTEZA ABSOLUTA? 🧐",
+            "VOU CHORAR HEIN... 😭",
+            "SÉRIO MESMO? 💔",
+            "DÁ UMA CHANCEZINHA! ✨",
+            "SÓ UM DATE, VAI! 🥺"
+        ];
+
+        const sadEmojis = ["🥺", "😢", "😭", "😿", "🥹", "😔", "💔"];
+        let attempts = 0;
+        let teaseIndex = 0;
+        let phraseIndex = 0;
+
+        const btnNao = document.getElementById("btnNao");
+        const btnSim = document.getElementById("btnSim");
+        const emojiFace = document.getElementById("emojiFace");
+        const attemptCounter = document.getElementById("attemptCounter");
+        const questionText = document.getElementById("questionText");
+        const cardSubtext = document.getElementById("cardSubtext");
+        const buttonsContainer = document.getElementById("buttonsContainer");
+        const btnProximo = document.getElementById("btnProximo");
+        const foodContainer = document.getElementById("foodContainer");
+        const btnConfirmarComida = document.getElementById("btnConfirmarComida");
+        const vibeContainer = document.getElementById("vibeContainer");
+        const btnConfirmarVibe = document.getElementById("btnConfirmarVibe");
+        const dateForm = document.getElementById("dateForm");
+
+        // =====================================================
+        // CRIAR CORAÇÕES FLUTUANTES
+        // =====================================================
+        function createFloatingHearts() {
+            const container = document.getElementById("floatingHearts");
+            const heartEmojis = ["🖤", "💜", "💕", "❤️", "💗", "💖", "🧡"];
+            const count = window.innerWidth < 500 ? 12 : 20;
+            
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("span");
+                heart.className = "heart";
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + "%";
+                heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+                heart.style.animationDelay = Math.random() * 10 + "s";
+                heart.style.fontSize = (0.8 + Math.random() * 1) + "rem";
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        // =====================================================
+        // LÓGICA DO BOTÃO "NÃO" FUGINDO E TROCANDO A FRASE
+        // =====================================================
+        let isRunning = false; // debounce para evitar duplo disparo
+
+        function getRandomPosition() {
+            // MOVER btnNao para o document.body!
+            // Motivo: o .question-card tem backdrop-filter, o que faz position:fixed dos filhos ficar relativo ao card e não à tela.
+            if (btnNao.parentElement !== document.body) {
+                document.body.appendChild(btnNao);
+            }
+
+            const screenW = window.innerWidth || document.documentElement.clientWidth;
+            const screenH = window.innerHeight || document.documentElement.clientHeight;
+            const margin = 16;
+
+            const btnW = btnNao.offsetWidth || 110;
+            const btnH = btnNao.offsetHeight || 44;
+
+            const maxX = Math.max(margin, screenW - btnW - margin);
+            const maxY = Math.max(margin, screenH - btnH - margin);
+
+            const x = Math.floor(margin + Math.random() * (maxX - margin));
+            const y = Math.floor(margin + Math.random() * (maxY - margin));
+
+            return { x, y };
+        }
+
+        function runAway(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            if (isRunning) return false;
+            isRunning = true;
+            setTimeout(() => { isRunning = false; }, 120);
+
+            attempts++;
+            
+            // Trocar a frase da pergunta principal
+            phraseIndex = (phraseIndex + 1) % questionPhrases.length;
+            questionText.innerHTML = questionPhrases[phraseIndex];
+
+            // Mover botão para posição aleatória na tela REAL
+            const pos = getRandomPosition();
+            btnNao.style.position = "fixed";
+            btnNao.style.left = pos.x + "px";
+            btnNao.style.top = pos.y + "px";
+            btnNao.style.margin = "0";
+            btnNao.style.zIndex = "99999";
+            btnNao.style.display = "block";
+
+            // Mudar emoji triste
+            emojiFace.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+            emojiFace.style.transform = "scale(1.15)";
+            setTimeout(() => { emojiFace.style.transform = "scale(1)"; }, 200);
+
+            // Aumentar o botão SIM a cada tentativa
+            const maxScale = window.innerWidth < 500 ? 1.4 : 1.7;
+            const scale = Math.min(1 + attempts * 0.06, maxScale);
+            btnSim.style.transform = `scale(${scale})`;
+
+            // Atualizar contador
+            attemptCounter.textContent = `Tentativas de dizer não: ${attempts} 😅`;
+
+            // Mostrar mensagem flutuante
+            if (attempts % 2 === 1 || window.innerWidth > 500) {
+                showTeaseMessage(pos.x, pos.y);
+            }
+
+            return false;
+        }
+
+        function showTeaseMessage(x, y) {
+            const msg = document.createElement("div");
+            msg.className = "tease-msg";
+            msg.textContent = teaseMessages[teaseIndex % teaseMessages.length];
+            const screenW = document.documentElement.clientWidth;
+            msg.style.left = Math.min(x, screenW - 200) + "px";
+            msg.style.top = Math.max(10, y - 20) + "px";
+            document.body.appendChild(msg);
+            teaseIndex++;
+
+            setTimeout(() => msg.remove(), 1200);
+        }
+
+        // Eventos no botão NÃO — mouseenter para desktop, touchstart para mobile
+        btnNao.addEventListener("mouseenter", runAway);
+        btnNao.addEventListener("touchstart", runAway, { passive: false });
+        btnNao.addEventListener("click", runAway);
+
+        // =====================================================
+        // TELA 2: QUANDO CLICA EM SIM (ROSA / RIZZ)
+        // =====================================================
+        function aceitou() {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+            // Emoji charmoso com rosa
+            emojiFace.innerHTML = `😏<span style="font-size: 0.6em; position: absolute; right: -10px; bottom: 10px;">🌹</span>`;
+            emojiFace.style.transform = "scale(1.1)";
+
+            // Sumir botão NÃO e container de botões
+            btnNao.style.display = "none";
+            buttonsContainer.style.display = "none";
+
+            // Textos conforme a imagem 2
+            questionText.innerHTML = 'VOCÊ DISSE SIM? 🥺';
+            cardSubtext.style.display = "block";
+
+            // Mostrar botão PRÓXIMO 💘
+            btnProximo.style.display = "block";
+
+            attemptCounter.style.opacity = "0";
+        }
+
+        // =====================================================
+        // TELA 3: ESCOLHER A COMIDA (O QUE TÁ AFIM? 🫡)
+        // =====================================================
+        function irParaComida() {
+            if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+
+            // Emoji safado/risonho conforme a imagem
+            emojiFace.innerHTML = `🫡`;
+            emojiFace.style.transform = "scale(1.1)";
+
+            // Atualizar título do card conforme a imagem 4
+            questionText.innerHTML = 'O QUE TÁ AFIM? 🫡';
+            cardSubtext.style.display = "none";
+            btnProximo.style.display = "none";
+
+            // Exibir a grade de comidas
+            foodContainer.style.display = "flex";
+        }
+
+        function selecionarComida(cardElem, nomeComida) {
+            if (navigator.vibrate) navigator.vibrate([50]);
+
+            // Desmarcar outros
+            document.querySelectorAll("#foodContainer .food-card").forEach(c => c.classList.remove("selected"));
+
+            // Marcar clicado
+            cardElem.classList.add("selected");
+            comidaEscolhida = nomeComida;
+
+            // Habilitar botão
+            btnConfirmarComida.disabled = false;
+            btnConfirmarComida.innerHTML = `PRÓXIMO 💘`;
+            btnConfirmarComida.style.background = "linear-gradient(135deg, #ff5722, #f44336)";
+            btnConfirmarComida.style.color = "white";
+            btnConfirmarComida.style.cursor = "pointer";
+        }
+
+        // =====================================================
+        // TELA 4: ESCOLHER A VIBE / ATIVIDADE (QUAL É A VIBE? 💥)
+        // =====================================================
+        function irParaVibe() {
+            if (!comidaEscolhida) return;
+            if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+
+            foodContainer.style.display = "none";
+
+            // Emoji de faísca / energia
+            emojiFace.innerHTML = `💥`;
+            emojiFace.style.transform = "scale(1.1)";
+
+            // Atualizar título do card conforme a imagem
+            questionText.innerHTML = 'QUAL É A VIBE? 💥';
+            cardSubtext.innerHTML = 'Escolhe a atividade ideal';
+            cardSubtext.style.display = "block";
+
+            // Exibir grade de vibes
+            vibeContainer.style.display = "flex";
+        }
+
+        function selecionarVibe(cardElem, nomeVibe) {
+            if (navigator.vibrate) navigator.vibrate([50]);
+
+            // Desmarcar outros
+            document.querySelectorAll("#vibeContainer .food-card").forEach(c => c.classList.remove("selected"));
+
+            // Marcar clicado
+            cardElem.classList.add("selected");
+            vibeEscolhida = nomeVibe;
+
+            // Habilitar botão
+            btnConfirmarVibe.disabled = false;
+            btnConfirmarVibe.innerHTML = `PRÓXIMO 💘`;
+            btnConfirmarVibe.style.background = "linear-gradient(135deg, #ff5722, #f44336)";
+            btnConfirmarVibe.style.color = "white";
+            btnConfirmarVibe.style.cursor = "pointer";
+        }
+
+        // =====================================================
+        // TELA 5: ESCOLHER DATA E HORÁRIO (QUANDO VOCÊ TÁ LIVRE?)
+        // =====================================================
+        function irParaAgendamento() {
+            if (!vibeEscolhida) return;
+            if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+
+            // Esconder tela de vibe
+            vibeContainer.style.display = "none";
+
+            // Emoji de calendário
+            emojiFace.innerHTML = `🗓️`;
+            emojiFace.style.transform = "scale(1.1)";
+
+            // Atualizar título do card conforme a imagem 3
+            questionText.innerHTML = '🗓️ QUANDO VOCÊ TÁ LIVRE?';
+            cardSubtext.style.display = "none";
+
+            // Exibir formulário de data e hora
+            dateForm.style.display = "flex";
+        }
+
+        // Helper para formatar data por extenso em Português
+        function formatDatePtBR(dateString) {
+            if (!dateString) return "";
+            const parts = dateString.split('-');
+            if (parts.length !== 3) return dateString;
+            const months = [
+                "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+                "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+            ];
+            const day = parseInt(parts[2], 10);
+            const month = months[parseInt(parts[1], 10) - 1];
+            const year = parts[0];
+            return `${day} de ${month} de ${year}`;
+        }
+
+        // =====================================================
+        // TELA 6 FINAL: RESUMO DO PINQUIM COM FLOR (TÔ CONTIGO, GATINHA 💙)
+        // =====================================================
+        function confirmarData() {
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200]);
+
+            const dateVal = document.getElementById("dateInput").value;
+            const timeVal = document.getElementById("timeInput").value;
+            const dataFormatada = formatDatePtBR(dateVal) || "12 de junho de 2026";
+            const horario = timeVal || "19:00";
+
+            // Esconder formulário de data
+            dateForm.style.display = "none";
+
+            // Emoji do pinguim galã com flor 🐧🕶️🌹
+            emojiFace.innerHTML = `🐧<span style="font-size: 0.5em; position: absolute; left: -10px; top: 10px;">🕶️</span><span style="font-size: 0.5em; position: absolute; right: -15px; top: 15px;">🌹</span>`;
+            emojiFace.style.transform = "scale(1.2)";
+
+            // Atualizar título e subtexto do card conforme a FOTO FINAL
+            questionText.innerHTML = 'TÔ CONTIGO, GATINHA. 💙';
+            
+            // Montar lista de detalhes
+            const summaryHTML = `
+                <div style="text-align: left; font-size: 0.95rem; font-weight: 700; color: #ffffff; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; background: rgba(0,0,0,0.15); padding: 16px 20px; border-radius: 16px;">
+                    <div style="font-size: 0.9rem; color: rgba(255,255,255,0.85); margin-bottom: 4px; text-align: center;">
+                        Fica pronta que eu vou te buscar 🏎️
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>🗓️</span> <span>${dataFormatada}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>⏰</span> <span>${horario}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>🍽️</span> <span>${comidaEscolhida || 'Sushi 🍣'}</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span>🎡</span> <span>${vibeEscolhida || 'Praia 🏖️'}</span>
+                    </div>
+                </div>
+                <button class="btn" onclick="enviarWhatsApp('${dataFormatada}', '${horario}')" style="width: 100%; margin-top: 18px; background: #25D366; color: white; border-radius: 14px; font-size: 1rem;">
+                    Mandar no WhatsApp 💬
+                </button>
+            `;
+
+            cardSubtext.innerHTML = summaryHTML;
+            cardSubtext.style.display = "block";
+
+            // Lançar confetes
+            launchConfetti();
+        }
+
+        function enviarWhatsApp(data, hora) {
+            const numero = "5521967663568";
+            const texto = encodeURIComponent(`Combinado! Encontro aceito! 🥰\n\n🗓️ Data: ${data}\n⏰ Horário: ${hora}\n🍽️ Cardápio: ${comidaEscolhida || 'Surpresa'}\n🎡 Vibe: ${vibeEscolhida || 'Surpresa'}\n\nFico pronta, vem me buscar! 🏎️💙`);
+            window.open(`https://api.whatsapp.com/send?phone=${numero}&text=${texto}`, '_blank');
+        }
+
+        function launchConfetti() {
+            const colors = ["#ff6b9d", "#ffd93d", "#6bcf7f", "#4facfe", "#ff6b6b", "#a855f7", "#fb923c", "#fff"];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement("div");
+                    confetti.className = "confetti";
+                    confetti.style.left = Math.random() * 100 + "vw";
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = (6 + Math.random() * 8) + "px";
+                    confetti.style.height = (6 + Math.random() * 8) + "px";
+                    confetti.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+                    confetti.style.animationDuration = (2 + Math.random() * 3) + "s";
+                    confetti.style.animationDelay = "0s";
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
